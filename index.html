@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Per Ty ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;600&family=Fira+Code:wght@400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { 
+            --primary: #100e10; 
+            --accent: #ff4b5c;
+            --bg: #edb2b2; 
+            --terminal-bg: #1e1e1e; 
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: var(--bg); 
+            margin: 0; 
+            padding: 20px; 
+            color: #333; 
+            overflow-x: hidden; 
+            position: relative;
+            touch-action: manipulation;
+        }
+
+        .bg-heart {
+            position: fixed;
+            top: -10%;
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.4);
+            z-index: -1;
+            animation: float linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .cursor-heart {
+            position: fixed;
+            pointer-events: none;
+            color: var(--accent);
+            font-size: 15px;
+            z-index: 9999;
+            animation: fadeOutUp 1s forwards;
+        }
+
+        @keyframes fadeOutUp {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-30px) scale(1.5); }
+        }
+
+        .container { max-width: 600px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
+        
+        h1 { 
+            color: var(--primary); 
+            margin-bottom: 10px; 
+            font-weight: 600; 
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: heartBeat 2s infinite;
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        #counter { 
+            font-weight: 600; 
+            color: #555; 
+            margin-bottom: 30px; 
+            display: block; 
+            font-size: 0.9rem; 
+            line-height: 1.6;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            backdrop-filter: blur(5px);
+        }
+
+        .gallery-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            padding: 20px 5px;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none; 
+        }
+        .gallery-container::-webkit-scrollbar { display: none; }
+
+        .photo-card {
+            min-width: 85%;
+            scroll-snap-align: center;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            background: white;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-caption { 
+            padding: 12px; 
+            font-size: 0.8rem; 
+            font-weight: 600;
+            color: #444; 
+            background: #fff;
+        }
+
+        #quiz-section {
+            margin-top: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+
+        .quiz-option {
+            margin: 12px 0;
+            padding: 15px;
+            border: 2px solid #f0f0f0;
+            border-radius: 12px;
+            display: block;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .quiz-option:has(input:checked) { 
+            border-color: var(--accent); 
+            background: #fff5f6;
+            transform: scale(1.02);
+        }
+
+        .btn-magic {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            box-shadow: 0 0 20px rgba(255, 75, 92, 0.4);
+            animation: pulse-glow 2s infinite;
+            color:white; border:none; padding:20px; border-radius:50px; width:100%; font-weight:bold; cursor:pointer;
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 5px rgba(255, 75, 92, 0.4); }
+            50% { box-shadow: 0 0 25px rgba(255, 75, 92, 0.7); }
+            100% { box-shadow: 0 0 5px rgba(255, 75, 92, 0.4); }
+        }
+
+        #terminal-container { 
+            display: none; 
+            background: var(--terminal-bg); 
+            color: #00ff41; 
+            font-family: 'Fira Code', monospace; 
+            padding: 25px; 
+            border-radius: 20px; 
+            text-align: left; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5); 
+            margin-top: 30px;
+            border: 1px solid #333;
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+
+        .btn-quiz {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 50px;
+            width: 100%;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    </style>
+</head>
+<body onclick="playMusic()">
+
+<audio id="bg-music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1>Ciao Diti ❤️</h1>
+    <span id="counter">Duke llogaritur...</span>
+
+    <div class="gallery-container">
+        <div class="photo-card"><img src="https://i.postimg.cc/fRWRj2vJ/foto1.jpg"><div class="photo-caption">Të dua</div></div>
+        <div class="photo-card"><img src="https://i.postimg.cc/nc4YSXYT/Whats-App-Image-2026-02-13-at-21-28-05.jpg"><div class="photo-caption">Qoftee</div></div>
+        <div class="photo-card"><img src="https://i.postimg.cc/WbLw7GrX/7.jpg"><div class="photo-caption">I need a hug</div></div>
+        <div class="photo-card"><img src="https://i.postimg.cc/J4NcYscQ/12.jpg"><div class="photo-caption">Ylli im</div></div>
+        <div class="photo-card"><img src="https://i.postimg.cc/WbLw7Grf/11.jpg"><div class="photo-caption">Ömrüm</div></div>
+    </div>
+    
+    <p style="font-size: 0.75rem; color: #a33434; margin: 10px 0;">(Tërhiq djathtas për të par fotot →)</p>
+
+    <div id="quiz-section">
+        <h3 style="text-align: center; color: var(--accent);">Një test i vogël për ty ❤️</h3>
+        <p id="quiz-question" style="font-weight: 600;"></p>
+        <div id="options-wrapper"></div>
+        <button class="btn-quiz" onclick="checkStep()">Dërgo Përgjigjen</button>
+        <p id="quiz-feedback" style="margin-top: 15px; font-weight: bold; text-align: center; color: #ff4b5c;"></p>
+    </div>
+
+    <div id="final-action" style="display: none;">
+        <button class="btn-magic" onclick="startTyping()">Zhblloko letrën sekrete ❤️</button>
+    </div>
+
+    <div id="terminal-container">
+        <span id="terminal-text"></span><span style="display:inline-block; width:8px; height:15px; background:#00ff41; animation:blink 1s infinite;"></span>
+    </div>
+</div>
+
+<script>
+    // MUZIKA
+    let musicStarted = false;
+    function playMusic() {
+        if (!musicStarted) {
+            document.getElementById('bg-music').play().catch(e => console.log("Audio block"));
+            musicStarted = true;
+        }
+    }
+
+    // ZEMRAT
+    document.addEventListener('touchstart', (e) => {
+        createHeartTrail(e.touches[0].clientX, e.touches[0].clientY);
+        playMusic();
+    });
+    document.addEventListener('mousemove', (e) => {
+        if(Math.random() > 0.8) createHeartTrail(e.clientX, e.clientY);
+    });
+
+    function createHeartTrail(x, y) {
+        const h = document.createElement('div');
+        h.className = 'cursor-heart';
+        h.innerHTML = '❤️';
+        h.style.left = x + 'px';
+        h.style.top = y + 'px';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1000);
+    }
+
+    // COUNTER
+    const startDate = new Date(2025, 7, 22); 
+    function updateCounter() {
+        const now = new Date();
+        const diff = now - startDate;
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor(diff % (1000 * 60 * 60 * 24) / (1000 * 60 * 60));
+        const minutes = Math.floor(diff % (1000 * 60 * 60) / (1000 * 60));
+        const seconds = Math.floor(diff % (1000 * 60) / 1000);
+        document.getElementById('counter').innerHTML = `Jemi bashkë prej:<br><strong>${days} ditë, ${hours} orë, ${minutes} minuta dhe ${seconds} sekonda</strong><br>dhe dashuria shtohet çdo sekondë! ❤️`;
+    }
+    setInterval(updateCounter, 1000);
+    updateCounter();
+
+    // BACKGROUND HEARTS
+    for(let i=0; i<15; i++) {
+        const h = document.createElement('div');
+        h.className = 'bg-heart';
+        h.innerHTML = '❤️';
+        h.style.left = Math.random() * 100 + 'vw';
+        h.style.animationDuration = (Math.random() * 10 + 10) + 's';
+        h.style.opacity = Math.random() * 0.3;
+        document.body.appendChild(h);
+    }
+
+    // QUIZ LOGIC
+    const myQuestions = [
+        { q: "Ngjyra ime e preferuar?", options: { a: "Kuqe", b: "Vjollcë", c: "Zezë" }, correct: "c" },
+        { q: "Çfarë kisha veshur kur jemi takuar për herë të parë?", options: { a: "Bluzë e kuqe dhe xhinse blu", b: "Fustan", c: "Bluzë dhe tuta të zeza" }, correct: "c" },
+        { q: "Pija ime e preferuar?", options: { a: "Spritz", b: "Vodka Redbull", c: "Birrë" }, correct: "b" },
+        { q: "Kafsha ime e preferuar?", options: { a: "Macja", b: "Qeni", c: "Dhelpra" }, correct: "a" },
+        { q: "Cili është superfuqia ime më acaruese sipas teje?", options: { a: "Të mar 10 her cdo 5 minuta", b: "Lexoj mendjen tënde kur je me nerva", c: "Mund të flas pa u ndalur për 3 orë" }, correct: "a" }
+    ];
+
+    let currentStep = 0;
+
+    function loadQuestion() {
+        const data = myQuestions[currentStep];
+        document.getElementById("quiz-question").innerText = data.q;
+        const wrapper = document.getElementById("options-wrapper");
+        wrapper.innerHTML = "";
+        for (let key in data.options) {
+            wrapper.innerHTML += `<label class="quiz-option"><input type="radio" name="quiz-choice" value="${key}"> ${data.options[key]}</label>`;
+        }
+        document.getElementById("quiz-feedback").innerText = "";
+    }
+
+    function checkStep() {
+        playMusic();
+        const selected = document.querySelector('input[name="quiz-choice"]:checked');
+        if (!selected) {
+            document.getElementById("quiz-feedback").innerText = "Zgjidh një opsion! 🙄";
+            return;
+        }
+
+        if (selected.value === myQuestions[currentStep].correct) {
+            currentStep++;
+            if (currentStep < myQuestions.length) {
+                loadQuestion();
+            } else {
+                document.getElementById("quiz-section").style.display = "none";
+                document.getElementById("final-action").style.display = "block";
+                confetti();
+            }
+        } else {
+            const funnyInsults = ["Seriozisht? Lëre fare 💔", "E dajak ku jee! 🙄", "Do hash ndonjë shpullë 👊❤️"];
+            document.getElementById("quiz-feedback").innerText = funnyInsults[Math.floor(Math.random() * funnyInsults.length)];
+        }
+    }
+
+    function confetti() {
+        const elements = ['💞', '✨'];
+        for(let i=0; i<50; i++) {
+            const c = document.createElement('div');
+            c.innerHTML = elements[Math.floor(Math.random()*elements.length)];
+            c.style.position = 'fixed';
+            c.style.left = Math.random() * 100 + 'vw';
+            c.style.top = '-20px';
+            c.style.zIndex = '1000';
+            c.style.fontSize = Math.random() * 25 + 15 + 'px';
+            c.style.transition = `transform ${Math.random()*3+2}s linear, opacity 2s`;
+            document.body.appendChild(c);
+            setTimeout(() => {
+                c.style.transform = `translate(${(Math.random()-0.5)*200}px, 110vh) rotate(${Math.random()*360}deg)`;
+                c.style.opacity = '0';
+                setTimeout(() => c.remove(), 4000);
+            }, 50);
+        }
+    }
+    
+    const message = `> Duke hyrë në zemrën e dikujt...
+> Duke kërkuar: "Personin e preferuar"...
+> Rezultati: Indrit Çorja 💞 
+> Duke hapur letrën sekrete...
+
+Ehi Qofte Dibre 💞
+
+Të kujtohet nata e parë që folëm? 🌙 E gjitha nisi si një shaka mes lekësh e lulesh 💸💐, ku asnjëri nga ne nuk e mendonte që sot do të ishim këtu ku jemi.
+
+Këta 6 muaj kaluan sa hap e mbyll sytë ✨, dhe pa e kuptuar fare, ti u bëre arsyeja pse unë buzëqesh sa herë dëgjoj njoftimet në telefon 📱, sa herë dëgjoj emrin tënd, zërin tënd, e sa herë shoh fotot dhe videot tona 🫂. Të dua drejtpërdrejt, pa komplekse sepse thjesht nuk di rrugë tjetër 🛤️.
+Është e çuditshme, por unë e kam ditur që do të të dua gjithmonë, që në sekondën e parë kur sytë e mi ndeshën botën tënde ❤️. E di, ndonjëherë ndoshta bëhem e mërzitshme duke të marrë aq shumë herë në telefon... 📞🙄 por në këtë botën tonë të ndarë nga kilometrat, ai zëri yt është e vetmja gjë që më bën të ndihem sikur të kam pranë 🎧.
+Çdo thirrje është një 'më mungon', çdo zile është një 'dua të jem aty'📍. Distanca na mban larg fizikisht, por më ka mësuar se dashuria nuk ka nevojë për prekje që të jetë e gjallë. Mund të na vjedhë puthjet, përqafimet dhe mund të na detyrojë ta shohim njëri-tjetrin përmes një ekrani të ftohtë... 🤳❄️ kilometrat janë thjesht një numër që tregon se sa larg mund të udhëtojë një zemër për të gjetur gjysmën e saj 🏹.
+Dhe unë do t'i bëja ato kilometra miliona herë, vetëm për të të dëgjuar duke thënë emrin tim. Dua të kujdesem për ty si askush tjetër dhe të jem aty kur të gjithë të tjerët të jenë larguar. Nuk e di nëse do arrij të të dua gjithmonë në mënyrë perfekte, sigurisht që jo... por të premtoj se do të dua çdo ditë, çdo orë, çdo minutë ⏳❤️.
+
+E di atë shprehjen? 'Fiks në momentin kur dorëzohesh dhe nuk beson më te dashuria, Zoti të sjell një uragan që mbush edhe pjesët më të errëta të zemrës.'🌪️
+Ai uragan je ti, Diti. 🥹💞
+
+Gëzuar 6-mujorin tonë të parë shpirt.
+Të dua! 💞♾️`;
+    
+    let charIndex = 0;
+    function startTyping() {
+        document.getElementById('final-action').style.display = 'none';
+        document.getElementById('terminal-container').style.display = 'block';
+        const target = document.getElementById("terminal-text");
+        
+        function type() {
+            if (charIndex < message.length) {
+                let char = message.charAt(charIndex);
+                target.innerHTML += char === '\n' ? '<br>' : char;
+                charIndex++;
+                window.scrollTo(0, document.body.scrollHeight);
+                setTimeout(type, 40); 
+            }
+        }
+        type();
+    }
+
+    loadQuestion();
+</script>
+</body>
+</html>
